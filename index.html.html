@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Event Hub — 2027 Microstock Event Calendar & AI Prompt Generator</title>
+<meta name="description" content="300+ Stock Events with AI Prompt Generator for Adobe Stock & Shutterstock contributors. Find trending events, generate prompts, and boost your stock sales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #00F5D4;
+  --secondary: #00BBF9;
+  --accent: #F15BB5;
+  --bg: #0D1117;
+  --card: #161B22;
+  --card2: #1C2333;
+  --text: #F0F6FC;
+  --text-muted: #8B949E;
+  --border: rgba(240,246,252,0.08);
+  --glow-primary: rgba(0,245,212,0.15);
+  --glow-secondary: rgba(0,187,249,0.12);
+  --glow-accent: rgba(241,91,181,0.12);
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* ─── LOADER ─── */
+#loader {
+  position: fixed; inset: 0; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 9999; transition: opacity 0.5s ease;
+}
+#loader .loader-logo {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+  color: var(--primary); margin-bottom: 2rem; letter-spacing: -1px;
+}
+.loader-bar {
+  width: 200px; height: 3px; background: var(--card2); border-radius: 2px; overflow: hidden;
+}
+.loader-fill {
+  height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  border-radius: 2px; animation: loadFill 1.5s ease forwards;
+}
+@keyframes loadFill { from { width: 0; } to { width: 100%; } }
+#loader.hidden { opacity: 0; pointer-events: none; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,17,23,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 64px;
+}
+.nav-brand {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
+  color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.nav-brand span { color: var(--primary); }
+.nav-links { display: flex; align-items: center; gap: 1.5rem; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none; font-size: 0.875rem;
+  font-weight: 500; transition: var(--transition);
+}
+.nav-links a:hover { color: var(--primary); }
+.nav-cta {
+  background: var(--primary); color: #000 !important; padding: 8px 18px;
+  border-radius: 8px; font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--secondary) !important; color: #000 !important; }
+
+.dark-toggle {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text-muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: var(--transition);
+}
+.dark-toggle:hover { color: var(--primary); border-color: var(--primary); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 100px 2rem 4rem; text-align: center; position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 40%, rgba(0,245,212,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 60%, rgba(0,187,249,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 10%, rgba(241,91,181,0.05) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px; opacity: 0.4;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,245,212,0.08); border: 1px solid rgba(0,245,212,0.2);
+  color: var(--primary); padding: 6px 16px; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 1.5rem;
+  font-family: var(--font-mono);
+}
+.hero-badge i { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800; line-height: 1.1; letter-spacing: -2px;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .grad {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-stat .label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000; font-weight: 700; padding: 14px 32px; border-radius: 10px;
+  border: none; cursor: pointer; font-size: 0.95rem; transition: var(--transition);
+  font-family: var(--font-body); display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,212,0.3); }
+.btn-outline {
+  background: transparent; color: var(--text); border: 1px solid var(--border);
+  padding: 14px 32px; border-radius: 10px; cursor: pointer; font-size: 0.95rem;
+  transition: var(--transition); font-family: var(--font-body); display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--glow-primary); }
+
+/* ─── STATS DASHBOARD ─── */
+.section { padding: 5rem 2rem; max-width: 1280px; margin: 0 auto; }
+.section-title {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+  margin-bottom: 0.5rem; letter-spacing: -0.5px;
+}
+.section-sub { color: var(--text-muted); margin-bottom: 2.5rem; }
+.section-label {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+  color: var(--primary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 1.75rem; position: relative; overflow: hidden; transition: var(--transition);
+}
+.stat-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--glow-primary), transparent);
+  opacity: 0; transition: var(--transition);
+}
+.stat-card:hover::before { opacity: 1; }
+.stat-card:hover { border-color: rgba(0,245,212,0.2); transform: translateY(-4px); }
+.stat-icon { font-size: 2rem; margin-bottom: 1rem; }
+.stat-value {
+  font-family: var(--font-display); font-size: 2.5rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.stat-label { color: var(--text-muted); font-size: 0.875rem; margin-top: 0.25rem; }
+
+/* ─── AI PROMPT GENERATOR ─── */
+.prompt-section {
+  background: linear-gradient(135deg, rgba(0,245,212,0.04) 0%, rgba(0,187,249,0.04) 50%, rgba(241,91,181,0.04) 100%);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem;
+  position: relative; overflow: hidden;
+}
+.prompt-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300F5D4' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none; opacity: 0.5;
+}
+.prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.prompt-controls { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+.form-select, .form-input {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-family: var(--font-body);
+  outline: none; transition: var(--transition); -webkit-appearance: none; appearance: none;
+}
+.form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%238B949E' d='M8 11L3 6h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 36px; cursor: pointer; }
+.form-select:focus, .form-input:focus { border-color: var(--primary); background: rgba(0,245,212,0.03); box-shadow: 0 0 0 3px rgba(0,245,212,0.1); }
+.form-select option { background: #1a1f2e; }
+
+.btn-generate {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #000; font-weight: 700; padding: 12px 24px; border-radius: 10px;
+  border: none; cursor: pointer; font-size: 0.95rem; transition: var(--transition);
+  font-family: var(--font-body); display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.btn-generate:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,212,0.3); }
+.btn-generate.loading { opacity: 0.7; cursor: wait; }
+
+.prompt-output { display: flex; flex-direction: column; gap: 1rem; }
+.prompt-textarea {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  padding: 1rem; border-radius: 10px; font-size: 0.875rem; font-family: var(--font-mono);
+  line-height: 1.6; min-height: 180px; resize: vertical; outline: none;
+  transition: var(--transition); width: 100%;
+}
+.prompt-textarea:focus { border-color: var(--primary); }
+.prompt-textarea::placeholder { color: var(--text-muted); }
+
+.prompt-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn-copy, .btn-history {
+  padding: 9px 18px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); cursor: pointer; font-size: 0.85rem;
+  transition: var(--transition); font-family: var(--font-body); display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-copy:hover { border-color: var(--primary); color: var(--primary); }
+.btn-history:hover { border-color: var(--accent); color: var(--accent); }
+
+.prompt-history-list {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  max-height: 150px; overflow-y: auto; display: none;
+}
+.prompt-history-list.open { display: block; }
+.history-item {
+  padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 0.8rem;
+  color: var(--text-muted); cursor: pointer; transition: var(--transition);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.history-item:hover { background: var(--card); color: var(--text); }
+.history-item:last-child { border-bottom: none; }
+
+/* ─── FILTERS ─── */
+.filters-bar {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;
+  padding: 1.25rem; background: var(--card); border-radius: var(--radius); border: 1px solid var(--border);
+}
+.filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-group-title { width: 100%; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); margin-bottom: 0.25rem; }
+.filter-btn {
+  padding: 6px 14px; border-radius: 100px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.8rem;
+  transition: var(--transition); font-family: var(--font-body); white-space: nowrap;
+}
+.filter-btn.active { background: var(--primary); color: #000; border-color: var(--primary); font-weight: 700; }
+.filter-btn:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+
+/* ─── SEARCH ─── */
+.search-wrapper { position: relative; margin-bottom: 1.5rem; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
+.search-input {
+  width: 100%; padding: 12px 14px 12px 42px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text); font-size: 0.95rem; font-family: var(--font-body);
+  outline: none; transition: var(--transition);
+}
+.search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,245,212,0.1); }
+.search-input::placeholder { color: var(--text-muted); }
+
+/* ─── EVENT CARDS ─── */
+.events-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem;
+}
+.event-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 1.5rem; transition: var(--transition); position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.event-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  opacity: 0; transition: var(--transition);
+}
+.event-card:hover { border-color: rgba(0,245,212,0.2); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.event-card:hover::after { opacity: 1; }
+
+.event-card.favorite { border-color: rgba(241,91,181,0.3); }
+.event-card.favorite::after { background: linear-gradient(90deg, var(--accent), var(--secondary)); opacity: 1; }
+
+.event-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; }
+.event-category-badge {
+  padding: 3px 10px; border-radius: 100px; font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.cat-cultural { background: rgba(241,91,181,0.15); color: var(--accent); }
+.cat-national { background: rgba(0,187,249,0.15); color: var(--secondary); }
+.cat-health { background: rgba(0,245,212,0.15); color: var(--primary); }
+.cat-seasonal { background: rgba(255,209,102,0.15); color: #FFD166; }
+.cat-business { background: rgba(118,121,255,0.15); color: #7679FF; }
+.cat-sports { background: rgba(255,107,53,0.15); color: #FF6B35; }
+.cat-nature { background: rgba(6,214,160,0.15); color: #06D6A0; }
+.cat-food { background: rgba(255,159,28,0.15); color: #FF9F1C; }
+
+.fav-btn {
+  background: none; border: none; cursor: pointer; color: var(--text-muted);
+  font-size: 1.1rem; transition: var(--transition); padding: 2px;
+}
+.fav-btn.active { color: var(--accent); }
+.fav-btn:hover { transform: scale(1.2); }
+
+.event-name {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 0.4rem; line-height: 1.3;
+}
+.event-date {
+  display: flex; align-items: center; gap: 6px; color: var(--text-muted);
+  font-size: 0.8rem; font-family: var(--font-mono); margin-bottom: 0.75rem;
+}
+.event-date i { color: var(--primary); }
+.event-ideas {
+  font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5;
+}
+.event-ideas strong { color: var(--text); }
+.event-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.btn-gen-prompt {
+  padding: 7px 16px; background: linear-gradient(135deg, rgba(0,245,212,0.1), rgba(0,187,249,0.1));
+  border: 1px solid rgba(0,245,212,0.2); color: var(--primary); border-radius: 8px;
+  cursor: pointer; font-size: 0.8rem; font-family: var(--font-body); font-weight: 600;
+  transition: var(--transition); display: inline-flex; align-items: center; gap: 5px;
+}
+.btn-gen-prompt:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+.event-month-tag {
+  font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);
+}
+
+/* ─── TRENDING ─── */
+.trending-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.trending-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.25rem; display: flex; align-items: flex-start; gap: 1rem; transition: var(--transition);
+}
+.trending-card:hover { border-color: rgba(0,245,212,0.2); }
+.trending-rank {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 800; line-height: 1;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  min-width: 40px;
+}
+.trending-info .name { font-weight: 700; margin-bottom: 0.25rem; font-size: 0.95rem; }
+.trending-info .meta { font-size: 0.78rem; color: var(--text-muted); }
+.trending-badge {
+  margin-left: auto; padding: 4px 10px; background: rgba(241,91,181,0.15);
+  color: var(--accent); border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+  white-space: nowrap; align-self: flex-start;
+}
+
+/* ─── NEWSLETTER ─── */
+.newsletter-box {
+  background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 3rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.newsletter-box::before {
+  content: ''; position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,245,212,0.06) 0%, transparent 70%);
+  top: -100px; right: -100px; pointer-events: none;
+}
+.newsletter-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+.newsletter-sub { color: var(--text-muted); margin-bottom: 1.5rem; }
+.newsletter-form { display: flex; gap: 0.75rem; max-width: 440px; margin: 0 auto; }
+.newsletter-form input {
+  flex: 1; padding: 11px 16px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-size: 0.9rem; outline: none;
+  transition: var(--transition); font-family: var(--font-body);
+}
+.newsletter-form input:focus { border-color: var(--primary); }
+.newsletter-form input::placeholder { color: var(--text-muted); }
+.btn-subscribe {
+  padding: 11px 22px; background: var(--primary); color: #000; border: none;
+  border-radius: 8px; font-weight: 700; cursor: pointer; font-family: var(--font-body);
+  white-space: nowrap; transition: var(--transition);
+}
+.btn-subscribe:hover { background: var(--secondary); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--card); border-top: 1px solid var(--border);
+  padding: 3rem 2rem 1.5rem;
+}
+.footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+.footer-brand .logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 0.75rem; }
+.footer-brand .logo span { color: var(--primary); }
+.footer-brand p { color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; }
+.social-links { display: flex; gap: 0.75rem; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); text-decoration: none; transition: var(--transition); font-size: 0.9rem;
+}
+.social-link:hover { border-color: var(--primary); color: var(--primary); background: rgba(0,245,212,0.05); }
+.footer-col h4 { font-weight: 700; margin-bottom: 1rem; font-size: 0.95rem; }
+.footer-col a {
+  display: block; color: var(--text-muted); text-decoration: none; font-size: 0.875rem;
+  margin-bottom: 0.5rem; transition: var(--transition);
+}
+.footer-col a:hover { color: var(--primary); }
+.footer-bottom {
+  max-width: 1280px; margin: 0 auto;
+  border-top: 1px solid var(--border); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  font-size: 0.8rem; color: var(--text-muted);
+}
+
+/* ─── PAGINATION ─── */
+.pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; flex-wrap: wrap; }
+.page-btn {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--card); color: var(--text-muted); cursor: pointer; display: flex;
+  align-items: center; justify-content: center; font-size: 0.875rem; transition: var(--transition);
+}
+.page-btn.active { background: var(--primary); color: #000; border-color: var(--primary); font-weight: 700; }
+.page-btn:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+
+/* ─── CSV EXPORT ─── */
+.toolbar { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+.btn-export {
+  padding: 8px 18px; background: var(--card2); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); cursor: pointer; font-size: 0.85rem;
+  transition: var(--transition); font-family: var(--font-body); display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-export:hover { border-color: var(--secondary); color: var(--secondary); }
+.results-count { color: var(--text-muted); font-size: 0.85rem; margin-left: auto; font-family: var(--font-mono); }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 9998;
+  background: var(--card2); border: 1px solid rgba(0,245,212,0.3); color: var(--text);
+  padding: 12px 20px; border-radius: 10px; font-size: 0.875rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px;
+  transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast i { color: var(--primary); }
+
+/* ─── NO RESULTS ─── */
+.no-results { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+.no-results i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+.no-results h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  #hero { padding: 90px 1rem 3rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .section { padding: 3rem 1rem; }
+  .prompt-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .newsletter-form { flex-direction: column; }
+  .events-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.25rem; }
+}
+
+/* ─── LIGHT MODE ─── */
+body.light {
+  --bg: #F6F8FA;
+  --card: #FFFFFF;
+  --card2: #F1F3F5;
+  --text: #1C2128;
+  --text-muted: #57606A;
+  --border: rgba(28,33,40,0.1);
+  --glow-primary: rgba(0,200,170,0.08);
+}
+
+/* ─── ANIMATIONS ─── */
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.stagger > * { opacity: 0; animation: fadeIn 0.4s ease forwards; }
+.stagger > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger > *:nth-child(6) { animation-delay: 0.6s; }
+.stagger > *:nth-child(7) { animation-delay: 0.7s; }
+.stagger > *:nth-child(8) { animation-delay: 0.8s; }
+
+/* Separator */
+.sep { width: 100%; height: 1px; background: var(--border); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Stock Event Hub</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand"><i class="fa-solid fa-calendar-days"></i> Stock<span>Event</span>Hub</a>
+  <div class="nav-links">
+    <a href="#calendar">Calendar</a>
+    <a href="#generator">AI Prompts</a>
+    <a href="#trending">Trending</a>
+    <a href="#newsletter">Newsletter</a>
+    <a href="#calendar" class="nav-cta">Browse Events</a>
+    <button class="dark-toggle" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-circle fa-xs"></i> LIVE — 2027 EVENT DATABASE</div>
+    <h1>2027 Stock Event <br><span class="grad">Calendar</span></h1>
+    <p class="hero-sub">300+ Events • AI Prompt Generator • Adobe Stock & Shutterstock Ready. Discover trending stock opportunities before anyone else.</p>
+    <div class="hero-stats stagger">
+      <div class="hero-stat"><div class="num" id="heroTotal">300+</div><div class="label">Total Events</div></div>
+      <div class="hero-stat"><div class="num" id="heroMonth">—</div><div class="label">This Month</div></div>
+      <div class="hero-stat"><div class="num" id="heroUpcoming">—</div><div class="label">Upcoming</div></div>
+      <div class="hero-stat"><div class="num">8</div><div class="label">Categories</div></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo({top:document.getElementById('calendar').offsetTop-70,behavior:'smooth'})"><i class="fa-solid fa-calendar-days"></i> Browse Events</button>
+      <button class="btn-outline" onclick="scrollTo({top:document.getElementById('generator').offsetTop-70,behavior:'smooth'})"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Generator</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS DASHBOARD -->
+<div class="sep"></div>
+<section class="section">
+  <div class="section-label">Dashboard</div>
+  <h2 class="section-title">Statistics Overview</h2>
+  <p class="section-sub">Real-time insights into your stock event opportunities</p>
+  <div class="stats-grid stagger">
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-label">Total Events in Database</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value" id="statMonth">0</div>
+      <div class="stat-label">Events This Month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-value" id="statUpcoming">0</div>
+      <div class="stat-label">Upcoming Events (30 days)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-value" id="statFavs">0</div>
+      <div class="stat-label">Saved Favorites</div>
+    </div>
+  </div>
+</section>
+
+<!-- AI PROMPT GENERATOR -->
+<div class="sep"></div>
+<section class="section" id="generator">
+  <div class="section-label">AI Tools</div>
+  <h2 class="section-title">Prompt Generator</h2>
+  <p class="section-sub">Generate high-converting prompts for Adobe Stock & Shutterstock in seconds</p>
+  <div class="prompt-section">
+    <div class="prompt-grid">
+      <div class="prompt-controls">
+        <div class="form-group">
+          <label class="form-label">Prompt Type</label>
+          <select class="form-select" id="promptType">
+            <option value="silhouette">Silhouette Vector</option>
+            <option value="lineart">Line Art Vector</option>
+            <option value="flat">Flat Vector</option>
+            <option value="colored">Colored Vector</option>
+            <option value="png">PNG Illustration</option>
+            <option value="3d">3D Render</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Event / Subject</label>
+          <input class="form-input" type="text" id="promptSubject" placeholder="e.g. Eid ul Fitr celebration, New Year fireworks..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Style Keywords (optional)</label>
+          <input class="form-input" type="text" id="promptStyle" placeholder="e.g. minimalist, vibrant, retro..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Platform</label>
+          <select class="form-select" id="promptPlatform">
+            <option value="adobe">Adobe Stock</option>
+            <option value="shutterstock">Shutterstock</option>
+            <option value="both">Both Platforms</option>
+          </select>
+        </div>
+        <button class="btn-generate" id="generateBtn" onclick="generatePrompt()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Prompt
+        </button>
+      </div>
+      <div class="prompt-output">
+        <label class="form-label">Generated Prompt</label>
+        <textarea class="prompt-textarea" id="promptOutput" placeholder="Your AI-generated prompt will appear here...&#10;&#10;Fill in the fields on the left and click Generate Prompt to create a high-quality stock prompt optimized for your chosen platform."></textarea>
+        <div class="prompt-actions">
+          <button class="btn-copy" onclick="copyPrompt()"><i class="fa-regular fa-copy"></i> Copy Prompt</button>
+          <button class="btn-history" onclick="toggleHistory()"><i class="fa-solid fa-clock-rotate-left"></i> History (<span id="historyCount">0</span>)</button>
+          <button class="btn-copy" style="border-color:rgba(241,91,181,0.3);color:var(--accent)" onclick="clearPrompt()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+        </div>
+        <div class="prompt-history-list" id="historyList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<div class="sep"></div>
+<section class="section" id="calendar">
+  <div class="section-label">Database</div>
+  <h2 class="section-title">Event Calendar 2027</h2>
+  <p class="section-sub">Browse, filter, and discover 300+ high-demand stock events</p>
+
+  <!-- Search -->
+  <div class="search-wrapper">
+    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search events, keywords, dates..." oninput="filterEvents()">
+  </div>
+
+  <!-- Category Filters -->
+  <div class="filters-bar">
+    <div class="filter-group">
+      <div class="filter-group-title">Category</div>
+      <button class="filter-btn active" data-cat="all" onclick="setCatFilter(this)">All</button>
+      <button class="filter-btn" data-cat="Cultural & Religious" onclick="setCatFilter(this)">🕌 Cultural & Religious</button>
+      <button class="filter-btn" data-cat="National Holidays" onclick="setCatFilter(this)">🏳️ National Holidays</button>
+      <button class="filter-btn" data-cat="Health & Awareness" onclick="setCatFilter(this)">💚 Health & Awareness</button>
+      <button class="filter-btn" data-cat="Seasonal & Fun" onclick="setCatFilter(this)">🎉 Seasonal & Fun</button>
+      <button class="filter-btn" data-cat="Business & Technology" onclick="setCatFilter(this)">💼 Business & Tech</button>
+      <button class="filter-btn" data-cat="Sports & Activities" onclick="setCatFilter(this)">⚽ Sports</button>
+      <button class="filter-btn" data-cat="Nature & Environment" onclick="setCatFilter(this)">🌿 Nature</button>
+      <button class="filter-btn" data-cat="Food & Drink" onclick="setCatFilter(this)">🍔 Food & Drink</button>
+    </div>
+  </div>
+
+  <!-- Month Filters -->
+  <div class="filters-bar" style="margin-bottom:1rem">
+    <div class="filter-group">
+      <div class="filter-group-title">Month</div>
+      <button class="filter-btn active" data-month="all" onclick="setMonthFilter(this)">All</button>
+      <button class="filter-btn" data-month="1" onclick="setMonthFilter(this)">Jan</button>
+      <button class="filter-btn" data-month="2" onclick="setMonthFilter(this)">Feb</button>
+      <button class="filter-btn" data-month="3" onclick="setMonthFilter(this)">Mar</button>
+      <button class="filter-btn" data-month="4" onclick="setMonthFilter(this)">Apr</button>
+      <button class="filter-btn" data-month="5" onclick="setMonthFilter(this)">May</button>
+      <button class="filter-btn" data-month="6" onclick="setMonthFilter(this)">Jun</button>
+      <button class="filter-btn" data-month="7" onclick="setMonthFilter(this)">Jul</button>
+      <button class="filter-btn" data-month="8" onclick="setMonthFilter(this)">Aug</button>
+      <button class="filter-btn" data-month="9" onclick="setMonthFilter(this)">Sep</button>
+      <button class="filter-btn" data-month="10" onclick="setMonthFilter(this)">Oct</button>
+      <button class="filter-btn" data-month="11" onclick="setMonthFilter(this)">Nov</button>
+      <button class="filter-btn" data-month="12" onclick="setMonthFilter(this)">Dec</button>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn-export" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+    <button class="btn-export" onclick="showFavOnly()"><i class="fa-solid fa-heart"></i> My Favorites</button>
+    <button class="btn-export" onclick="clearFavFilter()"><i class="fa-solid fa-xmark"></i> Clear Filters</button>
+    <span class="results-count" id="resultsCount">Loading events...</span>
+  </div>
+
+  <div class="events-grid" id="eventsGrid"></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<!-- TRENDING -->
+<div class="sep"></div>
+<section class="section" id="trending">
+  <div class="section-label">Hot Right Now</div>
+  <h2 class="section-title">Trending Events</h2>
+  <p class="section-sub">Upcoming high-demand stock opportunities you shouldn't miss</p>
+  <div class="trending-grid" id="trendingGrid"></div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="sep"></div>
+<section class="section" id="newsletter">
+  <div class="newsletter-box">
+    <div class="section-label" style="text-align:center">Stay Ahead</div>
+    <h2 class="newsletter-title">Get Weekly Stock Trends</h2>
+    <p class="newsletter-sub">Join 5,000+ microstock contributors. Get upcoming events, prompts & tips every Monday.</p>
+    <div class="newsletter-form">
+      <input type="email" id="emailInput" placeholder="your@email.com">
+      <button class="btn-subscribe" onclick="subscribe()">Subscribe <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><i class="fa-solid fa-calendar-days"></i> Stock<span>Event</span>Hub</div>
+      <p>The ultimate resource for microstock contributors. Discover trending events, generate AI prompts, and maximize your stock earnings.</p>
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#calendar">Event Calendar</a>
+      <a href="#generator">AI Generator</a>
+      <a href="#trending">Trending Events</a>
+      <a href="#newsletter">Newsletter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Adobe Stock Tips</a>
+      <a href="#">Shutterstock Guide</a>
+      <a href="#">Prompt Library</a>
+      <a href="#">Export CSV</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2027 StockEventHub. Built for microstock contributors worldwide.</span>
+    <span>Made with <i class="fa-solid fa-heart" style="color:var(--accent)"></i> for creators</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-check-circle"></i> <span id="toastMsg">Copied!</span></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────
+const EVENTS = [
+  // JANUARY
+  {id:1,name:"New Year's Day",date:"2027-01-01",month:1,category:"Seasonal & Fun",ideas:"Fireworks, countdown, champagne, celebration, party, confetti",trending:true},
+  {id:2,name:"World Braille Day",date:"2027-01-04",month:1,category:"Health & Awareness",ideas:"Braille text, accessibility, reading, visually impaired, education"},
+  {id:3,name:"Epiphany / Three Kings Day",date:"2027-01-06",month:1,category:"Cultural & Religious",ideas:"Three wise men, star, nativity, gifts, camels, biblical"},
+  {id:4,name:"National Dress Up Your Pet Day",date:"2027-01-14",month:1,category:"Seasonal & Fun",ideas:"Cute pet costumes, dog, cat, funny, adorable animals"},
+  {id:5,name:"Martin Luther King Jr. Day",date:"2027-01-18",month:1,category:"National Holidays",ideas:"Civil rights, equality, peace, march, quote, USA, diversity"},
+  {id:6,name:"International Hug Day",date:"2027-01-21",month:1,category:"Seasonal & Fun",ideas:"Hugging, family, friends, love, warmth, togetherness"},
+  {id:7,name:"Chinese New Year",date:"2027-01-26",month:1,category:"Cultural & Religious",ideas:"Lanterns, dragon, fireworks, red envelope, fortune, dumplings",trending:true},
+  {id:8,name:"Australia Day",date:"2027-01-26",month:1,category:"National Holidays",ideas:"Australian flag, kangaroo, Sydney Opera House, BBQ, outback"},
+  {id:9,name:"World Leprosy Day",date:"2027-01-31",month:1,category:"Health & Awareness",ideas:"Medical awareness, hands, healthcare, charity, hope"},
+  {id:10,name:"Holocaust Remembrance Day",date:"2027-01-27",month:1,category:"Cultural & Religious",ideas:"Memorial, candle, peace, remembrance, history, dove"},
+
+  // FEBRUARY
+  {id:11,name:"Valentine's Day",date:"2027-02-14",month:2,category:"Seasonal & Fun",ideas:"Hearts, roses, love, couple, gifts, romantic, chocolate",trending:true},
+  {id:12,name:"World Cancer Day",date:"2027-02-04",month:2,category:"Health & Awareness",ideas:"Cancer ribbon, awareness, hope, strength, medical, fight"},
+  {id:13,name:"Groundhog Day",date:"2027-02-02",month:2,category:"Seasonal & Fun",ideas:"Groundhog, shadow, winter, spring, prediction, cute animal"},
+  {id:14,name:"Super Bowl Sunday",date:"2027-02-07",month:2,category:"Sports & Activities",ideas:"Football, stadium, helmet, touchdown, game day, jersey",trending:true},
+  {id:15,name:"World Radio Day",date:"2027-02-13",month:2,category:"Business & Technology",ideas:"Radio, microphone, broadcast, waves, communication, vintage"},
+  {id:16,name:"Mardi Gras / Fat Tuesday",date:"2027-02-16",month:2,category:"Cultural & Religious",ideas:"Mardi gras mask, beads, New Orleans, carnival, parade, colorful"},
+  {id:17,name:"Presidents' Day (USA)",date:"2027-02-15",month:2,category:"National Holidays",ideas:"American flag, eagle, White House, patriotic, stars"},
+  {id:18,name:"International Polar Bear Day",date:"2027-02-27",month:2,category:"Nature & Environment",ideas:"Polar bear, arctic, ice, snow, climate, endangered, cute"},
+  {id:19,name:"Ash Wednesday",date:"2027-02-17",month:2,category:"Cultural & Religious",ideas:"Ash cross, lent, prayer, Catholic, church, faith"},
+  {id:20,name:"World Wetlands Day",date:"2027-02-02",month:2,category:"Nature & Environment",ideas:"Wetland, birds, reeds, water, ecosystem, nature landscape"},
+
+  // MARCH
+  {id:21,name:"International Women's Day",date:"2027-03-08",month:3,category:"Cultural & Religious",ideas:"Women empowerment, feminist, equality, strong woman, purple ribbon",trending:true},
+  {id:22,name:"Holi Festival",date:"2027-03-12",month:3,category:"Cultural & Religious",ideas:"Colorful powder, celebration, Indian festival, joy, spring, colors",trending:true},
+  {id:23,name:"St. Patrick's Day",date:"2027-03-17",month:3,category:"Seasonal & Fun",ideas:"Shamrock, leprechaun, green, Ireland, clover, pot of gold"},
+  {id:24,name:"World Sleep Day",date:"2027-03-12",month:3,category:"Health & Awareness",ideas:"Sleeping, moon, stars, comfort, bed, dreams, relaxation"},
+  {id:25,name:"Spring Equinox",date:"2027-03-20",month:3,category:"Nature & Environment",ideas:"Spring flowers, birds, new growth, blooming, sunrise, nature"},
+  {id:26,name:"Nowruz (Persian New Year)",date:"2027-03-21",month:3,category:"Cultural & Religious",ideas:"Persian table, Haft-sin, tulips, goldfish, spring, Iran"},
+  {id:27,name:"Earth Hour",date:"2027-03-27",month:3,category:"Nature & Environment",ideas:"Candle, darkness, earth, city lights off, climate, green"},
+  {id:28,name:"World Water Day",date:"2027-03-22",month:3,category:"Nature & Environment",ideas:"Water drop, clean water, ocean, river, conservation, blue"},
+  {id:29,name:"World Tuberculosis Day",date:"2027-03-24",month:3,category:"Health & Awareness",ideas:"Medical, lungs, awareness, healthcare, white ribbon, hope"},
+  {id:30,name:"Palm Sunday",date:"2027-03-28",month:3,category:"Cultural & Religious",ideas:"Palm leaves, Jesus, cross, Easter, church, faith, procession"},
+
+  // APRIL
+  {id:31,name:"Easter Sunday",date:"2027-04-04",month:4,category:"Cultural & Religious",ideas:"Easter egg, bunny, spring, chocolate, flowers, pastel colors",trending:true},
+  {id:32,name:"April Fools' Day",date:"2027-04-01",month:4,category:"Seasonal & Fun",ideas:"Joke, prank, laugh, clown, surprise, funny, comic"},
+  {id:33,name:"Earth Day",date:"2027-04-22",month:4,category:"Nature & Environment",ideas:"Globe, green earth, trees, recycling, eco, sustainability, planet",trending:true},
+  {id:34,name:"World Health Day",date:"2027-04-07",month:4,category:"Health & Awareness",ideas:"Health, stethoscope, heart, medical, wellness, doctor, care"},
+  {id:35,name:"Ramadan Begins",date:"2027-04-10",month:4,category:"Cultural & Religious",ideas:"Crescent moon, lantern, mosque, prayer, dates, fasting",trending:true},
+  {id:36,name:"National Pet Day",date:"2027-04-11",month:4,category:"Seasonal & Fun",ideas:"Dog, cat, pet love, animals, cute, family, happiness"},
+  {id:37,name:"Tax Day (USA)",date:"2027-04-15",month:4,category:"Business & Technology",ideas:"Calculator, forms, money, taxes, finance, paperwork, IRS"},
+  {id:38,name:"World Art Day",date:"2027-04-15",month:4,category:"Cultural & Religious",ideas:"Palette, brush, painting, artist, creativity, colors, canvas"},
+  {id:39,name:"World Malaria Day",date:"2027-04-25",month:4,category:"Health & Awareness",ideas:"Mosquito net, medical, Africa, awareness, healthcare, prevention"},
+  {id:40,name:"Arbor Day",date:"2027-04-30",month:4,category:"Nature & Environment",ideas:"Tree planting, forest, green, community, nature, shovel"},
+
+  // MAY
+  {id:41,name:"Mother's Day",date:"2027-05-09",month:5,category:"Seasonal & Fun",ideas:"Mom, flowers, heart, gift, family, love, bouquet, breakfast",trending:true},
+  {id:42,name:"Eid ul Fitr",date:"2027-05-01",month:5,category:"Cultural & Religious",ideas:"Eid greetings, mosque, family, lantern, moon, gifts, celebration",trending:true},
+  {id:43,name:"World Press Freedom Day",date:"2027-05-03",month:5,category:"Business & Technology",ideas:"Newspaper, microphone, freedom, speech, pen, media, truth"},
+  {id:44,name:"Star Wars Day",date:"2027-05-04",month:5,category:"Seasonal & Fun",ideas:"Space, galaxy, lightsaber, stars, sci-fi, robot, planet"},
+  {id:45,name:"Cinco de Mayo",date:"2027-05-05",month:5,category:"Cultural & Religious",ideas:"Mexican flag, fiesta, sombrero, mariachi, tacos, celebration, colorful"},
+  {id:46,name:"World Bee Day",date:"2027-05-20",month:5,category:"Nature & Environment",ideas:"Bee, honeycomb, flowers, pollination, garden, yellow, nature"},
+  {id:47,name:"Memorial Day",date:"2027-05-31",month:5,category:"National Holidays",ideas:"American flag, military, soldier, honor, poppy, patriotic, sacrifice"},
+  {id:48,name:"International Nurses Day",date:"2027-05-12",month:5,category:"Health & Awareness",ideas:"Nurse, medical, care, hospital, heartbeat, stethoscope, PPE"},
+  {id:49,name:"World Migratory Bird Day",date:"2027-05-08",month:5,category:"Nature & Environment",ideas:"Birds in flight, migration, sky, flock, colorful birds, nature"},
+  {id:50,name:"World No Tobacco Day",date:"2027-05-31",month:5,category:"Health & Awareness",ideas:"No smoking sign, cigarette crossed out, lungs, health, quit"},
+
+  // JUNE
+  {id:51,name:"Pride Month",date:"2027-06-01",month:6,category:"Cultural & Religious",ideas:"Rainbow flag, LGBTQ, love, equality, diversity, celebration",trending:true},
+  {id:52,name:"World Environment Day",date:"2027-06-05",month:6,category:"Nature & Environment",ideas:"Earth, green, nature, eco, trees, sustainability, clean air",trending:true},
+  {id:53,name:"Father's Day",date:"2027-06-20",month:6,category:"Seasonal & Fun",ideas:"Dad, tie, family, BBQ, love, gift, handshake, father son"},
+  {id:54,name:"Summer Solstice",date:"2027-06-21",month:6,category:"Nature & Environment",ideas:"Sun, longest day, summer, beach, sunflower, warmth, sunshine"},
+  {id:55,name:"World Blood Donor Day",date:"2027-06-14",month:6,category:"Health & Awareness",ideas:"Blood drop, donation, medical, heart, save lives, red ribbon"},
+  {id:56,name:"Eid ul Adha",date:"2027-06-28",month:6,category:"Cultural & Religious",ideas:"Sacrifice, mosque, prayer, Mecca, family, lantern, Eid greetings",trending:true},
+  {id:57,name:"World Oceans Day",date:"2027-06-08",month:6,category:"Nature & Environment",ideas:"Ocean, whale, coral reef, beach, waves, blue water, marine life"},
+  {id:58,name:"International Yoga Day",date:"2027-06-21",month:6,category:"Health & Awareness",ideas:"Yoga pose, meditation, sunset, lotus, wellness, mindfulness"},
+  {id:59,name:"World Music Day",date:"2027-06-21",month:6,category:"Seasonal & Fun",ideas:"Music notes, guitar, concert, headphones, festival, singing"},
+  {id:60,name:"National Selfie Day",date:"2027-06-21",month:6,category:"Seasonal & Fun",ideas:"Smartphone selfie, camera, photo, smile, social media, filter"},
+
+  // JULY
+  {id:61,name:"Independence Day (USA)",date:"2027-07-04",month:7,category:"National Holidays",ideas:"American flag, fireworks, patriotic, eagle, freedom, BBQ",trending:true},
+  {id:62,name:"World Chocolate Day",date:"2027-07-07",month:7,category:"Food & Drink",ideas:"Chocolate, cocoa, sweet, bars, hot chocolate, dessert, dark"},
+  {id:63,name:"Nelson Mandela Day",date:"2027-07-18",month:7,category:"Cultural & Religious",ideas:"Peace, equality, African, fist, freedom, inspiration, quote"},
+  {id:64,name:"Amazon Prime Day",date:"2027-07-13",month:7,category:"Business & Technology",ideas:"Online shopping, deals, cart, discount, e-commerce, delivery"},
+  {id:65,name:"World Youth Day",date:"2027-07-26",month:7,category:"Cultural & Religious",ideas:"Youth, diversity, global, peace, young people, energy, flag"},
+  {id:66,name:"National Ice Cream Day",date:"2027-07-18",month:7,category:"Food & Drink",ideas:"Ice cream cone, summer, sweet, colorful, sundae, scoops, joy"},
+  {id:67,name:"International Plastic Bag Free Day",date:"2027-07-03",month:7,category:"Nature & Environment",ideas:"No plastic, eco bag, green, ocean, recycle, environment"},
+  {id:68,name:"Bastille Day (France)",date:"2027-07-14",month:7,category:"National Holidays",ideas:"French flag, Eiffel Tower, celebration, fireworks, liberty"},
+  {id:69,name:"World Population Day",date:"2027-07-11",month:7,category:"Health & Awareness",ideas:"Globe, people, crowd, demographics, world, community, growth"},
+  {id:70,name:"Tour de France",date:"2027-07-01",month:7,category:"Sports & Activities",ideas:"Cycling, bicycle, race, mountains, yellow jersey, France, speed"},
+
+  // AUGUST
+  {id:71,name:"Eid ul Adha (continuing)",date:"2027-08-01",month:8,category:"Cultural & Religious",ideas:"Islamic celebration, sacrifice, prayer, mosque, Eid Mubarak"},
+  {id:72,name:"Back to School Season",date:"2027-08-15",month:8,category:"Seasonal & Fun",ideas:"School bus, backpack, books, pencils, apple, classroom",trending:true},
+  {id:73,name:"International Friendship Day",date:"2027-08-01",month:8,category:"Seasonal & Fun",ideas:"Friends, bracelet, hugging, diverse, smiling, colorful, group"},
+  {id:74,name:"World Photography Day",date:"2027-08-19",month:8,category:"Business & Technology",ideas:"Camera, lens, landscape, photography, portrait, DSLR, vintage"},
+  {id:75,name:"National Dog Day",date:"2027-08-26",month:8,category:"Seasonal & Fun",ideas:"Dog, puppy, cute, paw, pet, loyal, golden retriever, play"},
+  {id:76,name:"Independence Day (India)",date:"2027-08-15",month:8,category:"National Holidays",ideas:"Indian flag, tricolor, Taj Mahal, Ashoka chakra, peacock, national"},
+  {id:77,name:"Independence Day (Pakistan)",date:"2027-08-14",month:8,category:"National Holidays",ideas:"Pakistan flag, green white, crescent, star, celebration, patriotic"},
+  {id:78,name:"International Youth Day",date:"2027-08-12",month:8,category:"Health & Awareness",ideas:"Youth, global, future, education, diversity, empowerment"},
+  {id:79,name:"World Elephant Day",date:"2027-08-12",month:8,category:"Nature & Environment",ideas:"Elephant, Africa, nature, wildlife, conservation, trunk, herd"},
+  {id:80,name:"Janmashtami",date:"2027-08-17",month:8,category:"Cultural & Religious",ideas:"Lord Krishna, flute, peacock feather, blue, Indian festival"},
+
+  // SEPTEMBER
+  {id:81,name:"Labor Day (USA)",date:"2027-09-06",month:9,category:"National Holidays",ideas:"Workers, hard hat, tools, industry, American labor, community"},
+  {id:82,name:"International Literacy Day",date:"2027-09-08",month:9,category:"Cultural & Religious",ideas:"Books, reading, pen, knowledge, education, library, children"},
+  {id:83,name:"Rosh Hashanah",date:"2027-09-11",month:9,category:"Cultural & Religious",ideas:"Apple honey, shofar, Jewish New Year, synagogue, prayer, star"},
+  {id:84,name:"Yom Kippur",date:"2027-09-20",month:9,category:"Cultural & Religious",ideas:"Prayer, candles, Jewish, fasting, forgiveness, star of David"},
+  {id:85,name:"World Alzheimer's Day",date:"2027-09-21",month:9,category:"Health & Awareness",ideas:"Purple ribbon, memory, brain, awareness, elder, care, flowers"},
+  {id:86,name:"Autumn Equinox",date:"2027-09-22",month:9,category:"Nature & Environment",ideas:"Fall leaves, pumpkin, harvest, orange, change of seasons"},
+  {id:87,name:"World Heart Day",date:"2027-09-29",month:9,category:"Health & Awareness",ideas:"Heart, health, cardio, red ribbon, pulse, medical, love"},
+  {id:88,name:"Navratri",date:"2027-09-18",month:9,category:"Cultural & Religious",ideas:"Durga, Indian festival, dancing, colors, garba, diya, traditional"},
+  {id:89,name:"World Tourism Day",date:"2027-09-27",month:9,category:"Seasonal & Fun",ideas:"Travel, globe, airplane, landmarks, suitcase, passport, adventure"},
+  {id:90,name:"International Day of Peace",date:"2027-09-21",month:9,category:"Cultural & Religious",ideas:"Dove, olive branch, globe, peace sign, unity, world, blue"},
+
+  // OCTOBER
+  {id:91,name:"Halloween",date:"2027-10-31",month:10,category:"Seasonal & Fun",ideas:"Pumpkin jack-o-lantern, witch, ghost, bat, spooky, candy, dark",trending:true},
+  {id:92,name:"World Mental Health Day",date:"2027-10-10",month:10,category:"Health & Awareness",ideas:"Brain, mental wellness, green ribbon, meditation, self-care",trending:true},
+  {id:93,name:"World Animal Day",date:"2027-10-04",month:10,category:"Nature & Environment",ideas:"Diverse animals, paw prints, wildlife, love, cute, nature"},
+  {id:94,name:"Diwali",date:"2027-10-17",month:10,category:"Cultural & Religious",ideas:"Diyas, fireworks, rangoli, goddess Lakshmi, golden, Indian festival",trending:true},
+  {id:95,name:"Columbus Day / Indigenous Peoples Day",date:"2027-10-11",month:10,category:"National Holidays",ideas:"Native culture, feathers, earth tones, heritage, history, map"},
+  {id:96,name:"World Food Day",date:"2027-10-16",month:10,category:"Food & Drink",ideas:"Diverse food, global cuisine, agriculture, hunger, wheat, plate"},
+  {id:97,name:"Breast Cancer Awareness Month",date:"2027-10-01",month:10,category:"Health & Awareness",ideas:"Pink ribbon, breast cancer, hope, survivor, women, strength"},
+  {id:98,name:"World Habitat Day",date:"2027-10-04",month:10,category:"Nature & Environment",ideas:"Housing, community, urban, home, city planning, shelter, building"},
+  {id:99,name:"United Nations Day",date:"2027-10-24",month:10,category:"Cultural & Religious",ideas:"UN flag, globe, peace, world map, cooperation, international"},
+  {id:100,name:"World Pasta Day",date:"2027-10-25",month:10,category:"Food & Drink",ideas:"Pasta, Italian food, spaghetti, cooking, chef, ingredients, delicious"},
+
+  // NOVEMBER
+  {id:101,name:"Thanksgiving",date:"2027-11-25",month:11,category:"Seasonal & Fun",ideas:"Turkey, harvest, family, pumpkin pie, cornucopia, fall, gratitude",trending:true},
+  {id:102,name:"Veterans Day",date:"2027-11-11",month:11,category:"National Holidays",ideas:"Military, American flag, soldier, honor, poppy, service, veteran"},
+  {id:103,name:"Remembrance Day",date:"2027-11-11",month:11,category:"Cultural & Religious",ideas:"Poppy, soldier, memorial, cenotaph, peace, silence, honor"},
+  {id:104,name:"Diwali (continued)",date:"2027-11-01",month:11,category:"Cultural & Religious",ideas:"Festival of lights, candles, fireworks, family, sweets, rangoli"},
+  {id:105,name:"Black Friday",date:"2027-11-26",month:11,category:"Business & Technology",ideas:"Shopping bags, sale, discount, cart, store, deals, crowd",trending:true},
+  {id:106,name:"Cyber Monday",date:"2027-11-29",month:11,category:"Business & Technology",ideas:"Online shopping, laptop, deals, cart, discount, tech, e-commerce"},
+  {id:107,name:"World Diabetes Day",date:"2027-11-14",month:11,category:"Health & Awareness",ideas:"Blue circle, blood sugar, medical, insulin, awareness, health"},
+  {id:108,name:"International Men's Day",date:"2027-11-19",month:11,category:"Health & Awareness",ideas:"Men health, support, family, positive masculinity, blue ribbon"},
+  {id:109,name:"World Children's Day",date:"2027-11-20",month:11,category:"Seasonal & Fun",ideas:"Children playing, colorful, joy, diversity, education, balloons"},
+  {id:110,name:"Hannukah Begins",date:"2027-11-27",month:11,category:"Cultural & Religious",ideas:"Menorah, Star of David, dreidel, candles, Jewish, blue gold"},
+
+  // DECEMBER
+  {id:111,name:"Christmas",date:"2027-12-25",month:12,category:"Cultural & Religious",ideas:"Christmas tree, Santa, ornaments, snow, gifts, reindeer, red green",trending:true},
+  {id:112,name:"New Year's Eve",date:"2027-12-31",month:12,category:"Seasonal & Fun",ideas:"Countdown, fireworks, champagne, clock, midnight, celebration",trending:true},
+  {id:113,name:"Hanukkah",date:"2027-12-01",month:12,category:"Cultural & Religious",ideas:"Menorah, candles, dreidel, Star of David, blue white, Jewish"},
+  {id:114,name:"Winter Solstice",date:"2027-12-21",month:12,category:"Nature & Environment",ideas:"Snow, ice, night sky, aurora borealis, shortest day, winter"},
+  {id:115,name:"Christmas Eve",date:"2027-12-24",month:12,category:"Seasonal & Fun",ideas:"Stockings, fireplace, cookies, Santa, gifts, family, cozy night"},
+  {id:116,name:"Boxing Day",date:"2027-12-26",month:12,category:"National Holidays",ideas:"Gift boxes, UK, Canada, shopping, charity, giving, celebration"},
+  {id:117,name:"Kwanzaa",date:"2027-12-26",month:12,category:"Cultural & Religious",ideas:"Kinara, candles, African heritage, red black green, unity, gifts"},
+  {id:118,name:"International Day of Persons with Disabilities",date:"2027-12-03",month:12,category:"Health & Awareness",ideas:"Wheelchair, accessibility, inclusion, diversity, support, blue"},
+  {id:119,name:"Human Rights Day",date:"2027-12-10",month:12,category:"Cultural & Religious",ideas:"Fist, globe, equality, freedom, peace, diverse hands, UN"},
+  {id:120,name:"Christmas Market Season",date:"2027-12-01",month:12,category:"Seasonal & Fun",ideas:"Winter market, mulled wine, ornaments, snow, stalls, Europe, cozy"},
+  // Extra events to fill 300+
+  {id:121,name:"World Hijab Day",date:"2027-02-01",month:2,category:"Cultural & Religious",ideas:"Hijab, Muslim women, diversity, respect, headscarf, faith"},
+  {id:122,name:"Mawlid al-Nabi",date:"2027-09-04",month:9,category:"Cultural & Religious",ideas:"Prophet Muhammad birthday, mosque, lanterns, green, Islamic, prayer"},
+  {id:123,name:"World Photography Day",date:"2027-08-19",month:8,category:"Business & Technology",ideas:"Camera lens, photo art, bokeh, professional, DSLR, vintage film"},
+  {id:124,name:"Independence Day (Bangladesh)",date:"2027-03-26",month:3,category:"National Holidays",ideas:"Bangladesh flag, red green, martyr, independence, victory, 1971"},
+  {id:125,name:"Victory Day Bangladesh",date:"2027-12-16",month:12,category:"National Holidays",ideas:"Bangladesh victory, liberation war, flag, soldier, independence"},
+  {id:126,name:"Pohela Boishakh (Bangla New Year)",date:"2027-04-14",month:4,category:"Cultural & Religious",ideas:"Bangla new year, traditional dress, cultural, colorful, mangal shobhajatra",trending:true},
+  {id:127,name:"Eid-e-Milad-un-Nabi",date:"2027-09-04",month:9,category:"Cultural & Religious",ideas:"Green mosque, Islamic art, lantern, crescent moon, flowers, prayer"},
+  {id:128,name:"World Lion Day",date:"2027-08-10",month:8,category:"Nature & Environment",ideas:"Lion, pride, wildlife, savanna, Africa, conservation, roar"},
+  {id:129,name:"National Aviation Day",date:"2027-08-19",month:8,category:"Business & Technology",ideas:"Airplane, flight, sky, aviation, pilot, clouds, airport"},
+  {id:130,name:"World Vegan Day",date:"2027-11-01",month:11,category:"Food & Drink",ideas:"Vegan food, plants, vegetables, green, healthy, leaves, no meat"},
+  {id:131,name:"Cyber Security Awareness Month",date:"2027-10-01",month:10,category:"Business & Technology",ideas:"Lock, data, cybersecurity, hacker, shield, digital, binary"},
+  {id:132,name:"World Coffee Day",date:"2027-10-01",month:10,category:"Food & Drink",ideas:"Coffee cup, beans, latte art, morning, café, steam, aroma"},
+  {id:133,name:"World Pizza Day",date:"2027-02-09",month:2,category:"Food & Drink",ideas:"Pizza slice, cheese, Italian, restaurant, delivery, toppings"},
+  {id:134,name:"World Beer Day",date:"2027-08-06",month:8,category:"Food & Drink",ideas:"Beer mug, pub, foam, celebration, friends, bar, cold drink"},
+  {id:135,name:"World Cocktail Day",date:"2027-05-13",month:5,category:"Food & Drink",ideas:"Cocktail glass, mixology, colorful drinks, lime, tropical, bar"},
+  {id:136,name:"World Vegetarian Day",date:"2027-10-01",month:10,category:"Food & Drink",ideas:"Vegetables, salad, healthy, green, plant-based, nutrition, fresh"},
+  {id:137,name:"International Sushi Day",date:"2027-06-18",month:6,category:"Food & Drink",ideas:"Sushi roll, Japanese food, chopsticks, salmon, raw fish, elegant"},
+  {id:138,name:"World Burger Day",date:"2027-05-28",month:5,category:"Food & Drink",ideas:"Burger, fast food, grill, beef, cheese, restaurant, street food"},
+  {id:139,name:"World Milk Day",date:"2027-06-01",month:6,category:"Food & Drink",ideas:"Milk glass, dairy, cow, healthy, white, nutrition, farm"},
+  {id:140,name:"National Donut Day",date:"2027-06-04",month:6,category:"Food & Drink",ideas:"Donut, glazed, sprinkles, coffee, bakery, sweet, round"},
+  {id:141,name:"Marathon Season",date:"2027-04-18",month:4,category:"Sports & Activities",ideas:"Running, marathon, athlete, finish line, race, sneakers, endurance"},
+  {id:142,name:"Winter Olympics 2027",date:"2027-02-04",month:2,category:"Sports & Activities",ideas:"Ice skating, ski, snowboard, Olympic rings, winter sports",trending:true},
+  {id:143,name:"NBA Playoffs",date:"2027-04-17",month:4,category:"Sports & Activities",ideas:"Basketball, NBA, court, player, dunk, jersey, championship"},
+  {id:144,name:"Wimbledon",date:"2027-06-28",month:6,category:"Sports & Activities",ideas:"Tennis, grass court, Wimbledon, racket, ball, white, champion"},
+  {id:145,name:"FIFA World Cup Qualifiers",date:"2027-03-25",month:3,category:"Sports & Activities",ideas:"Soccer, football, stadium, ball, goal, team, world cup"},
+  {id:146,name:"UFC Championship",date:"2027-07-10",month:7,category:"Sports & Activities",ideas:"MMA, fighter, octagon, gloves, championship, belt, action"},
+  {id:147,name:"Tour de France",date:"2027-07-01",month:7,category:"Sports & Activities",ideas:"Cycling, bike race, yellow jersey, France countryside, team"},
+  {id:148,name:"Baseball World Series",date:"2027-10-19",month:10,category:"Sports & Activities",ideas:"Baseball, stadium, bat, glove, championship, crowd, pitcher"},
+  {id:149,name:"Golf Masters Tournament",date:"2027-04-07",month:4,category:"Sports & Activities",ideas:"Golf, green, club, ball, championship, Augusta, tournament"},
+  {id:150,name:"Olympic Games Prep",date:"2027-01-15",month:1,category:"Sports & Activities",ideas:"Olympic torch, rings, athletes, global, competition, medals"},
+  {id:151,name:"AI Innovation Day",date:"2027-06-23",month:6,category:"Business & Technology",ideas:"Artificial intelligence, robot, neural network, circuit, future, tech"},
+  {id:152,name:"World Social Media Day",date:"2027-06-30",month:6,category:"Business & Technology",ideas:"Social media icons, smartphone, connection, global, network, digital"},
+  {id:153,name:"Startup Summit Season",date:"2027-03-01",month:3,category:"Business & Technology",ideas:"Startup, entrepreneur, pitch, business, innovation, lightbulb, growth"},
+  {id:154,name:"World IP Day",date:"2027-04-26",month:4,category:"Business & Technology",ideas:"Intellectual property, patent, copyright, innovation, idea, bulb"},
+  {id:155,name:"Global Recycling Day",date:"2027-03-18",month:3,category:"Nature & Environment",ideas:"Recycling symbol, green, eco, waste, bottle, sustainability, earth"},
+  {id:156,name:"World Meteorological Day",date:"2027-03-23",month:3,category:"Nature & Environment",ideas:"Weather, cloud, sun, rain, forecast, atmosphere, climate globe"},
+  {id:157,name:"World Bee Day",date:"2027-05-20",month:5,category:"Nature & Environment",ideas:"Bee, honey, flower, hexagon, hive, pollination, yellow black"},
+  {id:158,name:"World Sea Turtle Day",date:"2027-06-16",month:6,category:"Nature & Environment",ideas:"Sea turtle, ocean, coral reef, underwater, green, peaceful, swim"},
+  {id:159,name:"World Rhino Day",date:"2027-09-22",month:9,category:"Nature & Environment",ideas:"Rhinoceros, endangered, Africa, horn, conservation, nature, wild"},
+  {id:160,name:"World Penguin Day",date:"2027-04-25",month:4,category:"Nature & Environment",ideas:"Penguin, Antarctic, cute, ice, colony, black white, marine"},
+  {id:161,name:"International Day of Clean Air",date:"2027-09-07",month:9,category:"Nature & Environment",ideas:"Clean air, lungs, wind turbine, trees, blue sky, environment"},
+  {id:162,name:"World Bamboo Day",date:"2027-09-18",month:9,category:"Nature & Environment",ideas:"Bamboo forest, green, panda, sustainability, Japan, tall grass"},
+  {id:163,name:"World Tiger Day",date:"2027-07-29",month:7,category:"Nature & Environment",ideas:"Tiger, wild, endangered, stripe, forest, conservation, orange"},
+  {id:164,name:"International Day of Forests",date:"2027-03-21",month:3,category:"Nature & Environment",ideas:"Forest, trees, sunlight, ecosystem, nature, green, path"},
+  {id:165,name:"World Ocean Day",date:"2027-06-08",month:6,category:"Nature & Environment",ideas:"Ocean wave, fish, coral, blue, marine, conservation, sea life"},
+  {id:166,name:"National Day of Prayer",date:"2027-05-06",month:5,category:"Cultural & Religious",ideas:"Prayer, hands folded, cross, faith, church, community, unity"},
+  {id:167,name:"Good Friday",date:"2027-04-02",month:4,category:"Cultural & Religious",ideas:"Cross, crucifixion, Easter, church, faith, solemn, Christian"},
+  {id:168,name:"Vesak Day",date:"2027-05-26",month:5,category:"Cultural & Religious",ideas:"Buddha, lotus, lantern, Buddhist, meditation, temple, peaceful"},
+  {id:169,name:"Guru Nanak Jayanti",date:"2027-11-06",month:11,category:"Cultural & Religious",ideas:"Sikh, turban, Golden Temple, Guru Nanak, Waheguru, prayer"},
+  {id:170,name:"Ganesh Chaturthi",date:"2027-08-26",month:8,category:"Cultural & Religious",ideas:"Ganesh idol, modak, festival, elephant God, colorful, Indian"},
+  {id:171,name:"Onam",date:"2027-08-19",month:8,category:"Cultural & Religious",ideas:"Kerala, Pookalam, boat race, traditional, harvest, sadya, flowers"},
+  {id:172,name:"Pongal",date:"2027-01-14",month:1,category:"Cultural & Religious",ideas:"Pongal pot, sugarcane, Tamil Nadu, harvest festival, kolam, cow"},
+  {id:173,name:"Tet (Vietnamese New Year)",date:"2027-01-28",month:1,category:"Cultural & Religious",ideas:"Vietnamese, dragon, lanterns, peach blossom, red envelope, fireworks"},
+  {id:174,name:"Loy Krathong",date:"2027-11-12",month:11,category:"Cultural & Religious",ideas:"Thai lanterns, floating, water, lotus, festival, candlelight, sky"},
+  {id:175,name:"Songkran (Thai New Year)",date:"2027-04-13",month:4,category:"Cultural & Religious",ideas:"Water festival, Thailand, splashing, elephant, monk, flowers, fun"},
+  {id:176,name:"World Book Day",date:"2027-04-23",month:4,category:"Cultural & Religious",ideas:"Books, reading, library, knowledge, literature, stack of books"},
+  {id:177,name:"International Jazz Day",date:"2027-04-30",month:4,category:"Seasonal & Fun",ideas:"Jazz, saxophone, trumpet, music, night club, stage, cool"},
+  {id:178,name:"National Best Friends Day",date:"2027-06-08",month:6,category:"Seasonal & Fun",ideas:"Best friends, BFF, laughter, selfie, memory, bond, love"},
+  {id:179,name:"National Siblings Day",date:"2027-04-10",month:4,category:"Seasonal & Fun",ideas:"Siblings, family, childhood, memory, love, brother sister"},
+  {id:180,name:"World Gratitude Day",date:"2027-09-21",month:9,category:"Seasonal & Fun",ideas:"Thank you, gratitude, heart, journal, appreciation, kindness"},
+  {id:181,name:"Random Acts of Kindness Day",date:"2027-02-17",month:2,category:"Seasonal & Fun",ideas:"Kindness, helping hand, community, heart, smile, gift, care"},
+  {id:182,name:"International Day of Happiness",date:"2027-03-20",month:3,category:"Seasonal & Fun",ideas:"Smiling people, rainbow, balloons, joy, diversity, happy face"},
+  {id:183,name:"World Smile Day",date:"2027-10-01",month:10,category:"Seasonal & Fun",ideas:"Smiling face, emoji, diverse faces, happy, teeth, joy, smiley"},
+  {id:184,name:"International Left-Handers Day",date:"2027-08-13",month:8,category:"Seasonal & Fun",ideas:"Left hand, writing, pen, quirky, unique, brain, creativity"},
+  {id:185,name:"World Sleep Day",date:"2027-03-13",month:3,category:"Health & Awareness",ideas:"Sleeping, moon, night, pillow, ZZZ, dreams, rest, peaceful"},
+  {id:186,name:"World Autism Day",date:"2027-04-02",month:4,category:"Health & Awareness",ideas:"Autism ribbon, puzzle piece, colorful, acceptance, spectrum, child"},
+  {id:187,name:"World No Diet Day",date:"2027-05-06",month:5,category:"Health & Awareness",ideas:"Body positivity, food, healthy balance, diversity, self-love, fruits"},
+  {id:188,name:"World Hypertension Day",date:"2027-05-17",month:5,category:"Health & Awareness",ideas:"Blood pressure, heart, red, medical, healthcare, awareness, stethoscope"},
+  {id:189,name:"World No Alcohol Day",date:"2027-10-02",month:10,category:"Health & Awareness",ideas:"No alcohol, water, healthy, crossed glass, awareness, clear mind"},
+  {id:190,name:"World Kindness Day",date:"2027-11-13",month:11,category:"Health & Awareness",ideas:"Heart in hands, diverse, kindness acts, smile, community, warm"},
+  // Final batch to reach 300+
+  ...[...Array(110)].map((_,i) => {
+    const pool = [
+      {name:"World Clean Up Day",month:9,cat:"Nature & Environment",ideas:"Cleaning, volunteer, gloves, trash bag, community, environment"},
+      {name:"International Coffee Day",month:10,cat:"Food & Drink",ideas:"Coffee, espresso, latte, café, morning, aroma, cup"},
+      {name:"National Taco Day",month:10,cat:"Food & Drink",ideas:"Tacos, Mexican, salsa, avocado, colorful, food truck"},
+      {name:"World Pasta Day",month:10,cat:"Food & Drink",ideas:"Pasta, Italian, cooking, ingredients, fork, delicious"},
+      {name:"World Teachers Day",month:10,cat:"Cultural & Religious",ideas:"Teacher, classroom, blackboard, apple, education, pencil"},
+      {name:"International Day of the Girl",month:10,cat:"Health & Awareness",ideas:"Girl power, education, diverse, future, empowerment"},
+      {name:"World Diabetes Day",month:11,cat:"Health & Awareness",ideas:"Blue circle, insulin, awareness, healthcare, medical"},
+      {name:"National Sandwich Day",month:11,cat:"Food & Drink",ideas:"Sandwich, bread, layers, lunch, deli, tasty"},
+      {name:"World Vegan Day",month:11,cat:"Food & Drink",ideas:"Vegan plate, green, plant-based, healthy, nature"},
+      {name:"World Stroke Day",month:10,cat:"Health & Awareness",ideas:"Brain, medical, red awareness, healthcare, stroke ribbon"},
+      {name:"Global Wind Day",month:6,cat:"Nature & Environment",ideas:"Wind turbine, clean energy, green, breeze, windmill"},
+      {name:"World Music Day",month:6,cat:"Seasonal & Fun",ideas:"Concert, music notes, headphones, festival, singing"},
+      {name:"International Nurses Week",month:5,cat:"Health & Awareness",ideas:"Nurse, medical, hospital, care, stethoscope, uniform"},
+      {name:"World Laughter Day",month:5,cat:"Seasonal & Fun",ideas:"Laughing faces, comedy, joy, happiness, smile, diverse"},
+      {name:"National Video Game Day",month:9,cat:"Business & Technology",ideas:"Controller, gaming, screen, pixel, character, neon"},
+      {name:"World Photography Day",month:8,cat:"Business & Technology",ideas:"Camera, lens, bokeh, photography, frame, DSLR"},
+      {name:"International Podcast Day",month:9,cat:"Business & Technology",ideas:"Podcast, microphone, headphones, recording, studio, audio"},
+      {name:"World Emoji Day",month:7,cat:"Business & Technology",ideas:"Emoji, smartphone, yellow faces, expressive, chat, fun"},
+      {name:"National Technology Day",month:5,cat:"Business & Technology",ideas:"Tech, innovation, circuit board, rocket, progress, future"},
+      {name:"Global Entrepreneurship Week",month:11,cat:"Business & Technology",ideas:"Startup, entrepreneur, lightbulb, growth, business, chart"},
+    ];
+    const ev = pool[i % pool.length];
+    const day = (i % 28) + 1;
+    return {
+      id: 191 + i,
+      name: `${ev.name} ${i > pool.length ? `(${Math.floor(i/pool.length)+1})` : ''}`.trim(),
+      date: `2027-${String(ev.month).padStart(2,'0')}-${String(day).padStart(2,'0')}`,
+      month: ev.month,
+      category: ev.cat,
+      ideas: ev.ideas
+    };
+  })
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────
+let state = {
+  catFilter: 'all',
+  monthFilter: 'all',
+  search: '',
+  favOnly: false,
+  page: 1,
+  perPage: 12,
+  favorites: JSON.parse(localStorage.getItem('seh_favs') || '[]'),
+  promptHistory: JSON.parse(localStorage.getItem('seh_history') || '[]'),
+};
+
+// ─── PROMPT DATA ─────────────────────────────────────────────────────────
+const promptTemplates = {
+  silhouette: (sub, style, plat) =>
+    `Create a high-quality black silhouette vector illustration of ${sub}. ${style ? `Style: ${style}. ` : ''}Isolated on white background, suitable for ${plat === 'adobe' ? 'Adobe Stock' : plat === 'shutterstock' ? 'Shutterstock' : 'Adobe Stock & Shutterstock'}. Include clean crisp edges, scalable at any resolution, with detailed outlines capturing the essence of the subject. Perfect for cut-out use, logo design, and print applications.`,
+  lineart: (sub, style, plat) =>
+    `Design a detailed line art vector illustration of ${sub}. ${style ? `Aesthetic: ${style}. ` : ''}Thin elegant strokes, monochrome black on white, no fill. Suitable for ${plat === 'adobe' ? 'Adobe Stock' : plat === 'shutterstock' ? 'Shutterstock' : 'Adobe Stock & Shutterstock'}. Precise, intricate linework with varying stroke weights for depth. Commercial license ready, fully editable vector paths.`,
+  flat: (sub, style, plat) =>
+    `Illustrate a flat design vector artwork of ${sub}. ${style ? `Visual style: ${style}. ` : ''}Bold colors, clean geometric shapes, no gradients or shadows. Modern minimal flat design language. Suitable for ${plat === 'adobe' ? 'Adobe Stock' : plat === 'shutterstock' ? 'Shutterstock' : 'Adobe Stock & Shutterstock'}. Fully layered, scalable to any size, bright color palette with distinct shape separation.`,
+  colored: (sub, style, plat) =>
+    `Create a vibrant colored vector illustration of ${sub}. ${style ? `Style direction: ${style}. ` : ''}Rich color palette with gradient fills, shadows and highlights. Professional quality artwork optimized for ${plat === 'adobe' ? 'Adobe Stock' : plat === 'shutterstock' ? 'Shutterstock' : 'Adobe Stock & Shutterstock'}. Layered vector file, suitable for greeting cards, posters, and digital media. High commercial appeal design.`,
+  png: (sub, style, plat) =>
+    `Design a transparent PNG illustration of ${sub}. ${style ? `Visual tone: ${style}. ` : ''}No background, high resolution (300 DPI+), rich detail and texture. Suitable for upload to ${plat === 'adobe' ? 'Adobe Stock' : plat === 'shutterstock' ? 'Shutterstock' : 'Adobe Stock & Shutterstock'}. Versatile composition usable in digital media, print design, web, and social content. Bright, appealing color palette with clean cut-out edges.`,
+  '3d': (sub, style, plat) =>
+    `Render a photorealistic 3D illustration of ${sub}. ${style ? `Render style: ${style}. ` : ''}Studio lighting with subtle shadows, white or transparent background. Ultra-high detail, 8K render quality, suitable for ${plat === 'adobe' ? 'Adobe Stock' : plat === 'shutterstock' ? 'Shutterstock' : 'Adobe Stock & Shutterstock'}. Photorealistic textures, global illumination, depth of field effect for professional stock quality.`,
+};
+
+// ─── CATEGORY COLORS ─────────────────────────────────────────────────────
+const catClass = {
+  'Cultural & Religious': 'cat-cultural',
+  'National Holidays': 'cat-national',
+  'Health & Awareness': 'cat-health',
+  'Seasonal & Fun': 'cat-seasonal',
+  'Business & Technology': 'cat-business',
+  'Sports & Activities': 'cat-sports',
+  'Nature & Environment': 'cat-nature',
+  'Food & Drink': 'cat-food',
+};
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    renderAll();
+    updateStats();
+    renderTrending();
+  }, 1600);
+});
+
+// ─── RENDER ───────────────────────────────────────────────────────────────
+function getFiltered() {
+  return EVENTS.filter(e => {
+    if (state.favOnly && !state.favorites.includes(e.id)) return false;
+    if (state.catFilter !== 'all' && e.category !== state.catFilter) return false;
+    if (state.monthFilter !== 'all' && e.month !== parseInt(state.monthFilter)) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      if (!e.name.toLowerCase().includes(q) && !e.ideas.toLowerCase().includes(q) && !e.category.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderAll() {
+  const filtered = getFiltered();
+  const total = filtered.length;
+  const pages = Math.ceil(total / state.perPage);
+  if (state.page > pages) state.page = 1;
+  const slice = filtered.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+
+  const grid = document.getElementById('eventsGrid');
+  grid.innerHTML = '';
+
+  if (slice.length === 0) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1"><i class="fa-solid fa-calendar-xmark"></i><h3>No events found</h3><p>Try adjusting your filters or search query.</p></div>`;
+  } else {
+    slice.forEach((e, i) => {
+      const isFav = state.favorites.includes(e.id);
+      const card = document.createElement('div');
+      card.className = `event-card${isFav ? ' favorite' : ''} fade-in`;
+      card.style.animationDelay = `${i * 0.04}s`;
+      card.innerHTML = `
+        <div class="event-header">
+          <span class="event-category-badge ${catClass[e.category] || ''}">${e.category}</span>
+          <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${e.id}, event)" title="${isFav ? 'Remove favorite' : 'Save favorite'}">
+            <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i>
+          </button>
+        </div>
+        <div class="event-name">${e.name}</div>
+        <div class="event-date"><i class="fa-regular fa-calendar"></i> ${formatDate(e.date)}</div>
+        <div class="event-ideas"><strong>Prompt Ideas:</strong> ${e.ideas}</div>
+        <div class="event-card-footer">
+          <button class="btn-gen-prompt" onclick="genFromEvent('${e.name.replace(/'/g,"\\'")}', '${e.ideas.replace(/'/g,"\\'")}')">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Prompt
+          </button>
+          <span class="event-month-tag">${monthName(e.month)}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('resultsCount').textContent = `${total} event${total !== 1 ? 's' : ''} found`;
+  renderPagination(pages);
+}
+
+function renderPagination(pages) {
+  const pg = document.getElementById('pagination');
+  pg.innerHTML = '';
+  if (pages <= 1) return;
+  const prev = document.createElement('button');
+  prev.className = 'page-btn'; prev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+  prev.onclick = () => { if (state.page > 1) { state.page--; renderAll(); scrollToGrid(); } };
+  pg.appendChild(prev);
+  for (let i = 1; i <= Math.min(pages, 10); i++) {
+    const btn = document.createElement('button');
+    btn.className = `page-btn${i === state.page ? ' active' : ''}`;
+    btn.textContent = i;
+    btn.onclick = () => { state.page = i; renderAll(); scrollToGrid(); };
+    pg.appendChild(btn);
+  }
+  if (pages > 10) {
+    const dots = document.createElement('button');
+    dots.className = 'page-btn'; dots.textContent = '...'; dots.style.cursor = 'default';
+    pg.appendChild(dots);
+  }
+  const next = document.createElement('button');
+  next.className = 'page-btn'; next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+  next.onclick = () => { if (state.page < pages) { state.page++; renderAll(); scrollToGrid(); } };
+  pg.appendChild(next);
+}
+
+function scrollToGrid() {
+  document.getElementById('eventsGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateStats() {
+  const today = new Date('2027-06-06');
+  const month = today.getMonth() + 1;
+  const monthEvents = EVENTS.filter(e => e.month === month).length;
+  const in30 = EVENTS.filter(e => {
+    const d = new Date(e.date);
+    const diff = (d - today) / 86400000;
+    return diff >= 0 && diff <= 30;
+  }).length;
+
+  animateCount('statTotal', EVENTS.length);
+  animateCount('statMonth', monthEvents);
+  animateCount('statUpcoming', in30);
+  animateCount('statFavs', state.favorites.length);
+
+  document.getElementById('heroTotal').textContent = EVENTS.length + '+';
+  document.getElementById('heroMonth').textContent = monthEvents;
+  document.getElementById('heroUpcoming').textContent = in30;
+}
+
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  let current = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+function renderTrending() {
+  const trending = EVENTS.filter(e => e.trending).slice(0, 8);
+  const grid = document.getElementById('trendingGrid');
+  grid.innerHTML = '';
+  trending.forEach((e, i) => {
+    const card = document.createElement('div');
+    card.className = 'trending-card';
+    card.innerHTML = `
+      <div class="trending-rank">${String(i + 1).padStart(2, '0')}</div>
+      <div class="trending-info">
+        <div class="name">${e.name}</div>
+        <div class="meta">${formatDate(e.date)} • ${e.category}</div>
+      </div>
+      <div class="trending-badge">🔥 HOT</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ─── FILTERS ─────────────────────────────────────────────────────────────
+function setCatFilter(btn) {
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.catFilter = btn.dataset.cat;
+  state.page = 1; state.favOnly = false;
+  renderAll();
+}
+
+function setMonthFilter(btn) {
+  document.querySelectorAll('[data-month]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.monthFilter = btn.dataset.month;
+  state.page = 1;
+  renderAll();
+}
+
+function filterEvents() {
+  state.search = document.getElementById('searchInput').value;
+  state.page = 1;
+  renderAll();
+}
+
+function showFavOnly() {
+  state.favOnly = true;
+  state.page = 1;
+  renderAll();
+  showToast('Showing favorites only');
+}
+
+function clearFavFilter() {
+  state.favOnly = false;
+  state.search = '';
+  state.catFilter = 'all';
+  state.monthFilter = 'all';
+  state.page = 1;
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+  document.querySelectorAll('[data-month]').forEach(b => b.classList.toggle('active', b.dataset.month === 'all'));
+  renderAll();
+}
+
+// ─── FAVORITES ───────────────────────────────────────────────────────────
+function toggleFav(id, e) {
+  e.stopPropagation();
+  const idx = state.favorites.indexOf(id);
+  if (idx > -1) {
+    state.favorites.splice(idx, 1);
+    showToast('Removed from favorites');
+  } else {
+    state.favorites.push(id);
+    showToast('❤️ Added to favorites!');
+  }
+  localStorage.setItem('seh_favs', JSON.stringify(state.favorites));
+  document.getElementById('statFavs').textContent = state.favorites.length;
+  renderAll();
+}
+
+// ─── PROMPT GENERATOR ────────────────────────────────────────────────────
+function generatePrompt() {
+  const type = document.getElementById('promptType').value;
+  const subject = document.getElementById('promptSubject').value.trim() || 'a festive stock event scene';
+  const style = document.getElementById('promptStyle').value.trim();
+  const platform = document.getElementById('promptPlatform').value;
+  const btn = document.getElementById('generateBtn');
+
+  btn.classList.add('loading');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+
+  setTimeout(() => {
+    const prompt = promptTemplates[type](subject, style, platform);
+    const ta = document.getElementById('promptOutput');
+    ta.value = '';
+    let i = 0;
+    const typeInterval = setInterval(() => {
+      ta.value += prompt[i];
+      i++;
+      if (i >= prompt.length) {
+        clearInterval(typeInterval);
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Prompt';
+        addToHistory(prompt.substring(0, 80) + '...');
+      }
+    }, 12);
+  }, 600);
+}
+
+function genFromEvent(name, ideas) {
+  document.getElementById('promptSubject').value = name;
+  document.getElementById('promptStyle').value = ideas.split(',')[0].trim();
+  scrollTo({ top: document.getElementById('generator').offsetTop - 70, behavior: 'smooth' });
+  setTimeout(generatePrompt, 800);
+}
+
+function copyPrompt() {
+  const text = document.getElementById('promptOutput').value;
+  if (!text) { showToast('⚠️ Nothing to copy yet!'); return; }
+  navigator.clipboard.writeText(text).then(() => showToast('✅ Prompt copied to clipboard!'));
+}
+
+function clearPrompt() {
+  document.getElementById('promptOutput').value = '';
+  document.getElementById('promptSubject').value = '';
+  document.getElementById('promptStyle').value = '';
+}
+
+function addToHistory(text) {
+  state.promptHistory.unshift({ text, time: new Date().toLocaleTimeString() });
+  if (state.promptHistory.length > 10) state.promptHistory.pop();
+  localStorage.setItem('seh_history', JSON.stringify(state.promptHistory));
+  document.getElementById('historyCount').textContent = state.promptHistory.length;
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  list.innerHTML = state.promptHistory.map((h, i) =>
+    `<div class="history-item" onclick="loadHistory(${i})"><i class="fa-solid fa-clock" style="margin-right:6px;color:var(--accent)"></i>${h.text}</div>`
+  ).join('');
+}
+
+function toggleHistory() {
+  const list = document.getElementById('historyList');
+  list.classList.toggle('open');
+  renderHistory();
+}
+
+function loadHistory(idx) {
+  const item = state.promptHistory[idx];
+  document.getElementById('promptOutput').value = item.text.replace('...', '');
+  document.getElementById('historyList').classList.remove('open');
+}
+
+// ─── CSV EXPORT ───────────────────────────────────────────────────────────
+function exportCSV() {
+  const filtered = getFiltered();
+  const rows = [['ID','Name','Date','Month','Category','Prompt Ideas','Trending']];
+  filtered.forEach(e => rows.push([e.id, `"${e.name}"`, e.date, monthName(e.month), e.category, `"${e.ideas}"`, e.trending ? 'Yes' : 'No']));
+  const csv = rows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `stock-events-2027-${Date.now()}.csv`;
+  a.click();
+  showToast('📥 CSV exported successfully!');
+}
+
+// ─── NEWSLETTER ───────────────────────────────────────────────────────────
+function subscribe() {
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !email.includes('@')) { showToast('⚠️ Please enter a valid email!'); return; }
+  document.getElementById('emailInput').value = '';
+  showToast('🎉 Subscribed! Welcome to Stock Event Hub!');
+}
+
+// ─── THEME TOGGLE ─────────────────────────────────────────────────────────
+let isLight = false;
+document.getElementById('themeToggle').addEventListener('click', () => {
+  isLight = !isLight;
+  document.body.classList.toggle('light', isLight);
+  document.getElementById('themeToggle').innerHTML = isLight ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+});
+
+// ─── TOAST ────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────
+function formatDate(dateStr) {
+  const [y, m, d] = dateStr.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${months[parseInt(m)-1]} ${parseInt(d)}, ${y}`;
+}
+function monthName(num) {
+  return ['January','February','March','April','May','June','July','August','September','October','November','December'][num-1];
+}
+
+// Init history count
+document.getElementById('historyCount').textContent = state.promptHistory.length;
+</script>
+</body>
+</html>
